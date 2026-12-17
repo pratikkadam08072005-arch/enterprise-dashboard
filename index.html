@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Northwind Admin</title>
+  <meta name="description" content="Enterprise dashboard demonstrating semantic HTML5 and WCAG 2.1 accessible components.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="app">
+  <header class="site-header">
+    <a class="brand" href="index.html">Northwind Admin</a>
+    <button type="button" class="btn btn-secondary menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    <form class="search" role="search" action="#" method="get">
+      <label for="site-search" class="visually-hidden">Search the dashboard</label>
+      <input type="search" id="site-search" name="q" placeholder="Search users, reports" autocomplete="off">
+      <button type="submit" class="btn btn-small">Search</button>
+    </form>
+    <p class="user-info">Signed in as <strong>A. Admin</strong></p>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <nav aria-label="Primary">
+      <h2>Navigation</h2>
+      <ul>
+        <li><a href="index.html" aria-current="page">Overview</a></li>
+        <li><a href="pages/users.html">Users</a></li>
+        <li><a href="pages/settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+    <h1>Dashboard overview</h1>
+    <p class="lede">Snapshot of activity for the last 7 days.</p>
+
+    <section aria-labelledby="kpi-title" class="panel">
+      <h2 id="kpi-title">Key metrics</h2>
+      <ul class="cards">
+        <li><article class="card"><h3>Active users</h3><p class="value">1,284</p><p class="delta">Up 4.2% from last week</p></article></li>
+        <li><article class="card"><h3>Open tickets</h3><p class="value">37</p><p class="delta">Down 12% from last week</p></article></li>
+        <li><article class="card"><h3>Monthly revenue</h3><p class="value">$48,920</p><p class="delta">Up 1.8% from last month</p></article></li>
+        <li><article class="card"><h3>Uptime</h3><p class="value">99.98%</p><p class="delta">Target: 99.9%</p></article></li>
+      </ul>
+    </section>
+
+    <div class="layout-2">
+      <section aria-labelledby="activity-title" class="panel">
+        <h2 id="activity-title">Recent activity</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Latest account events</caption>
+            <thead>
+              <tr><th scope="col">Time</th><th scope="col">User</th><th scope="col">Event</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><time datetime="2026-12-17T09:12">09:12</time></td><th scope="row">Aarav Mehta</th><td>Signed in</td><td><span class="badge badge-active">Success</span></td></tr>
+              <tr><td><time datetime="2026-12-17T08:47">08:47</time></td><th scope="row">Kabir Singh</th><td>Password reset</td><td><span class="badge badge-pending">Pending</span></td></tr>
+              <tr><td><time datetime="2026-12-17T08:05">08:05</time></td><th scope="row">Rohan Patil</th><td>Failed sign-in</td><td><span class="badge badge-suspended">Blocked</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="notice" aria-labelledby="notice-title">
+        <h2 id="notice-title">System notices</h2>
+        <p>Scheduled maintenance on <time datetime="2026-12-20">20 December 2026</time>.</p>
+        <ul>
+          <li>Backups complete</li>
+          <li>2 integrations need review</li>
+        </ul>
+        <p><label for="storage">Storage used</label><br><progress id="storage" max="100" value="68">68%</progress> 68%</p>
+      </aside>
+    </div>
+
+    <section aria-labelledby="updates-title" class="panel">
+      <h2 id="updates-title">Product updates</h2>
+      <article>
+        <h3>New export options</h3>
+        <p>Posted <time datetime="2026-12-10">10 December 2026</time>. Reports can now be exported as CSV and PDF.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Northwind Inc. Built to WCAG 2.1 AA.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#">Accessibility statement</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </nav>
+  </footer>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

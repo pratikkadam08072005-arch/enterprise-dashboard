@@ -1,0 +1,78 @@
+<!-- Reusable component: copy into a page. Not a standalone document. -->
+    <div class="table-wrap">
+      <table data-sortable data-live="sort-status">
+        <caption>Team members (6 of 24 shown)</caption>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending"><button type="button">Name</button></th>
+            <th scope="col"><button type="button">Email</button></th>
+            <th scope="col"><button type="button">Role</button></th>
+            <th scope="col"><button type="button">Status</button></th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Aarav Mehta</th>
+            <td>aarav@example.com</td>
+            <td>Admin</td>
+            <td><span class="badge badge-active">Active</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-small" data-open-dialog="user-dialog" aria-label="Edit Aarav Mehta">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" data-open-dialog="delete-dialog" data-name="Aarav Mehta" aria-label="Delete Aarav Mehta">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Divya Nair</th>
+            <td>divya@example.com</td>
+            <td>Editor</td>
+            <td><span class="badge badge-active">Active</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-small" data-open-dialog="user-dialog" aria-label="Edit Divya Nair">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" data-open-dialog="delete-dialog" data-name="Divya Nair" aria-label="Delete Divya Nair">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Kabir Singh</th>
+            <td>kabir@example.com</td>
+            <td>Viewer</td>
+            <td><span class="badge badge-pending">Pending</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-small" data-open-dialog="user-dialog" aria-label="Edit Kabir Singh">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" data-open-dialog="delete-dialog" data-name="Kabir Singh" aria-label="Delete Kabir Singh">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Meera Joshi</th>
+            <td>meera@example.com</td>
+            <td>Editor</td>
+            <td><span class="badge badge-active">Active</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-small" data-open-dialog="user-dialog" aria-label="Edit Meera Joshi">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" data-open-dialog="delete-dialog" data-name="Meera Joshi" aria-label="Delete Meera Joshi">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Rohan Patil</th>
+            <td>rohan@example.com</td>
+            <td>Viewer</td>
+            <td><span class="badge badge-suspended">Suspended</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-small" data-open-dialog="user-dialog" aria-label="Edit Rohan Patil">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" data-open-dialog="delete-dialog" data-name="Rohan Patil" aria-label="Delete Rohan Patil">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Sneha Kulkarni</th>
+            <td>sneha@example.com</td>
+            <td>Admin</td>
+            <td><span class="badge badge-active">Active</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-small" data-open-dialog="user-dialog" aria-label="Edit Sneha Kulkarni">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" data-open-dialog="delete-dialog" data-name="Sneha Kulkarni" aria-label="Delete Sneha Kulkarni">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="sort-status" class="visually-hidden" role="status"></p>

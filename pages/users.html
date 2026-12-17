@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users | Northwind Admin</title>
+  <meta name="description" content="Enterprise dashboard demonstrating semantic HTML5 and WCAG 2.1 accessible components.">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="app">
+  <header class="site-header">
+    <a class="brand" href="../index.html">Northwind Admin</a>
+    <button type="button" class="btn btn-secondary menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    <form class="search" role="search" action="#" method="get">
+      <label for="site-search" class="visually-hidden">Search the dashboard</label>
+      <input type="search" id="site-search" name="q" placeholder="Search users, reports" autocomplete="off">
+      <button type="submit" class="btn btn-small">Search</button>
+    </form>
+    <p class="user-info">Signed in as <strong>A. Admin</strong></p>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <nav aria-label="Primary">
+      <h2>Navigation</h2>
+      <ul>
+        <li><a href="../index.html">Overview</a></li>
+        <li><a href="../pages/users.html" aria-current="page">Users</a></li>
+        <li><a href="../pages/settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+    <h1>Users</h1>
+    <p class="lede">Manage team members and their roles.</p>
+
+    <section aria-labelledby="users-title" class="panel">
+      <div class="toolbar">
+        <h2 id="users-title">Team directory</h2>
+        <button type="button" class="btn" data-open-dialog="user-dialog">Add user</button>
+      </div>
+    <div class="table-wrap">
+      <table data-sortable data-live="sort-status">
+        <caption>Team members (6 of 24 shown)</caption>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending"><button type="button">Name</button></th>
+            <th scope="col"><button type="button">Email</button></th>
+            <th scope="col"><button type="button">Role</button></th>
+            <th scope="col"><button type="button">Status</button></th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Aarav Mehta</th>
+            <td>aarav@example.com</td>
+            <td>Admin</td>
+            <td><span class="badge badge-active">Active</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-small" data-open-dialog="user-dialog" aria-label="Edit Aarav Mehta">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" data-open-dialog="delete-dialog" data-name="Aarav Mehta" aria-label="Delete Aarav Mehta">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Divya Nair</th>
+            <td>divya@example.com</td>
+            <td>Editor</td>
+            <td><span class="badge badge-active">Active</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-small" data-open-dialog="user-dialog" aria-label="Edit Divya Nair">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" data-open-dialog="delete-dialog" data-name="Divya Nair" aria-label="Delete Divya Nair">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Kabir Singh</th>
+            <td>kabir@example.com</td>
+            <td>Viewer</td>
+            <td><span class="badge badge-pending">Pending</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-small" data-open-dialog="user-dialog" aria-label="Edit Kabir Singh">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" data-open-dialog="delete-dialog" data-name="Kabir Singh" aria-label="Delete Kabir Singh">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Meera Joshi</th>
+            <td>meera@example.com</td>
+            <td>Editor</td>
+            <td><span class="badge badge-active">Active</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-small" data-open-dialog="user-dialog" aria-label="Edit Meera Joshi">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" data-open-dialog="delete-dialog" data-name="Meera Joshi" aria-label="Delete Meera Joshi">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Rohan Patil</th>
+            <td>rohan@example.com</td>
+            <td>Viewer</td>
+            <td><span class="badge badge-suspended">Suspended</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-small" data-open-dialog="user-dialog" aria-label="Edit Rohan Patil">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" data-open-dialog="delete-dialog" data-name="Rohan Patil" aria-label="Delete Rohan Patil">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Sneha Kulkarni</th>
+            <td>sneha@example.com</td>
+            <td>Admin</td>
+            <td><span class="badge badge-active">Active</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-small" data-open-dialog="user-dialog" aria-label="Edit Sneha Kulkarni">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" data-open-dialog="delete-dialog" data-name="Sneha Kulkarni" aria-label="Delete Sneha Kulkarni">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="sort-status" class="visually-hidden" role="status"></p>
+      <nav class="pagination" aria-label="Users pagination">
+        <ul>
+          <li><a href="#" aria-label="Page 1, current page" aria-current="page">1</a></li>
+          <li><a href="#" aria-label="Page 2">2</a></li>
+          <li><a href="#" aria-label="Page 3">3</a></li>
+          <li><a href="#" rel="next">Next</a></li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Northwind Inc. Built to WCAG 2.1 AA.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#">Accessibility statement</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </nav>
+  </footer>
+  </div>
+  <dialog id="user-dialog" aria-labelledby="user-dialog-title" aria-describedby="user-dialog-desc">
+    <form data-validate novalidate method="dialog" aria-labelledby="user-dialog-title">
+      <div class="dialog-head">
+        <h2 id="user-dialog-title">Add or edit user</h2>
+        <button type="button" class="btn btn-secondary btn-small" data-close-dialog aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p id="user-dialog-desc" class="hint">Fields marked with an asterisk (<span class="required-mark" aria-hidden="true">*</span><span class="visually-hidden">required</span>) are required.</p>
+        <div class="error-summary" data-error-summary tabindex="-1" role="alert" hidden>
+          <h3>Please fix the following</h3>
+          <ul></ul>
+        </div>
+        <div class="form-grid">
+          <fieldset>
+            <legend>Personal details</legend>
+            <div class="field">
+              <label for="u-name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="u-name" name="name" required minlength="2" maxlength="80" autocomplete="name" aria-describedby="u-name-error">
+              <p class="error" id="u-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="u-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="email" id="u-email" name="email" required autocomplete="email" aria-describedby="u-email-hint u-email-error">
+              <p class="hint" id="u-email-hint">We will send the invitation here.</p>
+              <p class="error" id="u-email-error" hidden></p>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Role <span class="required-mark" aria-hidden="true">*</span></legend>
+            <div class="choice"><input type="radio" id="role-admin" name="role" value="admin" required><label for="role-admin">Admin</label></div>
+            <div class="choice"><input type="radio" id="role-editor" name="role" value="editor"><label for="role-editor">Editor</label></div>
+            <div class="choice"><input type="radio" id="role-viewer" name="role" value="viewer"><label for="role-viewer">Viewer</label></div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn">Save user</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-desc">
+    <div class="dialog-head">
+      <h2 id="delete-title">Delete user?</h2>
+    </div>
+    <div class="dialog-body">
+      <p id="delete-desc">This will permanently remove <strong data-dialog-target>this user</strong>. This action cannot be undone.</p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-close-dialog autofocus>Cancel</button>
+      <button type="button" class="btn btn-danger" data-close-dialog>Delete</button>
+    </div>
+  </dialog>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

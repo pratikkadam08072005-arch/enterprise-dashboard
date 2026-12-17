@@ -1,0 +1,97 @@
+<!-- Reusable component: copy into a page. Not a standalone document. -->
+    <h1>Settings</h1>
+    <p class="lede">Update your profile and preferences. Fields marked with an asterisk (<span class="required-mark" aria-hidden="true">*</span><span class="visually-hidden">required</span>) are required.</p>
+
+    <section aria-labelledby="settings-title" class="panel">
+      <h2 id="settings-title">Account settings</h2>
+      <form data-validate novalidate action="#" method="post" aria-labelledby="settings-title">
+        <div class="error-summary" data-error-summary tabindex="-1" role="alert" hidden>
+          <h3>Please fix the following</h3>
+          <ul></ul>
+        </div>
+        <p class="status-ok" data-success role="status" hidden>Settings saved successfully.</p>
+        <div class="form-grid">
+          <fieldset>
+            <legend>Profile</legend>
+            <div class="field">
+              <label for="s-name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="s-name" name="name" required minlength="2" maxlength="80" autocomplete="name" aria-describedby="s-name-error">
+              <p class="error" id="s-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="s-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="email" id="s-email" name="email" required autocomplete="email" aria-describedby="s-email-hint s-email-error">
+              <p class="hint" id="s-email-hint">Used for sign-in and notifications.</p>
+              <p class="error" id="s-email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="s-phone">Phone number</label>
+              <input type="tel" id="s-phone" name="phone" autocomplete="tel" inputmode="tel" pattern="[0-9+\- ]{7,15}" data-pattern-message="Use 7 to 15 digits, spaces, plus or hyphen." aria-describedby="s-phone-hint s-phone-error">
+              <p class="hint" id="s-phone-hint">Optional. Example: +91 98765 43210</p>
+              <p class="error" id="s-phone-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="s-bio">Short bio</label>
+              <textarea id="s-bio" name="bio" maxlength="200" aria-describedby="s-bio-hint"></textarea>
+              <p class="hint" id="s-bio-hint">Maximum 200 characters.</p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Security</legend>
+            <div class="field">
+              <label for="s-pass">New password</label>
+              <input type="password" id="s-pass" name="password" minlength="12" autocomplete="new-password" aria-describedby="s-pass-hint s-pass-error">
+              <p class="hint" id="s-pass-hint">At least 12 characters.</p>
+              <p class="error" id="s-pass-error" hidden></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Notifications</legend>
+            <div class="choice"><input type="checkbox" id="n-email" name="notify" value="email" checked><label for="n-email">Email alerts</label></div>
+            <div class="choice"><input type="checkbox" id="n-sms" name="notify" value="sms"><label for="n-sms">SMS alerts</label></div>
+            <div class="choice"><input type="checkbox" id="n-digest" name="notify" value="digest"><label for="n-digest">Weekly digest</label></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Appearance</legend>
+            <div class="choice"><input type="radio" id="t-light" name="theme" value="light" checked><label for="t-light">Light</label></div>
+            <div class="choice"><input type="radio" id="t-dark" name="theme" value="dark"><label for="t-dark">Dark</label></div>
+            <div class="choice"><input type="radio" id="t-system" name="theme" value="system"><label for="t-system">Match system</label></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Preferences</legend>
+            <div class="field">
+              <label for="s-tz">Time zone <span class="required-mark" aria-hidden="true">*</span></label>
+              <select id="s-tz" name="timezone" required aria-describedby="s-tz-error">
+                <option value="">Select a time zone</option>
+                <optgroup label="Asia">
+                  <option value="Asia/Kolkata">India (IST)</option>
+                  <option value="Asia/Dubai">Dubai (GST)</option>
+                </optgroup>
+                <optgroup label="Europe">
+                  <option value="Europe/London">London (GMT)</option>
+                </optgroup>
+              </select>
+              <p class="error" id="s-tz-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="s-start">Start date</label>
+              <input type="date" id="s-start" name="start" min="2026-01-01" max="2030-12-31">
+            </div>
+            <div class="field">
+              <label for="s-rows">Rows per page</label>
+              <input type="number" id="s-rows" name="rows" min="5" max="100" step="5" value="10" aria-describedby="s-rows-error">
+              <p class="error" id="s-rows-error" hidden></p>
+            </div>
+          </fieldset>
+
+          <div>
+            <button type="submit" class="btn">Save settings</button>
+            <button type="reset" class="btn btn-secondary">Reset</button>
+          </div>
+        </div>
+      </form>
+    </section>

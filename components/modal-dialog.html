@@ -1,0 +1,55 @@
+<!-- Reusable component: copy into a page. Not a standalone document. -->
+  <dialog id="user-dialog" aria-labelledby="user-dialog-title" aria-describedby="user-dialog-desc">
+    <form data-validate novalidate method="dialog" aria-labelledby="user-dialog-title">
+      <div class="dialog-head">
+        <h2 id="user-dialog-title">Add or edit user</h2>
+        <button type="button" class="btn btn-secondary btn-small" data-close-dialog aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p id="user-dialog-desc" class="hint">Fields marked with an asterisk (<span class="required-mark" aria-hidden="true">*</span><span class="visually-hidden">required</span>) are required.</p>
+        <div class="error-summary" data-error-summary tabindex="-1" role="alert" hidden>
+          <h3>Please fix the following</h3>
+          <ul></ul>
+        </div>
+        <div class="form-grid">
+          <fieldset>
+            <legend>Personal details</legend>
+            <div class="field">
+              <label for="u-name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="u-name" name="name" required minlength="2" maxlength="80" autocomplete="name" aria-describedby="u-name-error">
+              <p class="error" id="u-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="u-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="email" id="u-email" name="email" required autocomplete="email" aria-describedby="u-email-hint u-email-error">
+              <p class="hint" id="u-email-hint">We will send the invitation here.</p>
+              <p class="error" id="u-email-error" hidden></p>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Role <span class="required-mark" aria-hidden="true">*</span></legend>
+            <div class="choice"><input type="radio" id="role-admin" name="role" value="admin" required><label for="role-admin">Admin</label></div>
+            <div class="choice"><input type="radio" id="role-editor" name="role" value="editor"><label for="role-editor">Editor</label></div>
+            <div class="choice"><input type="radio" id="role-viewer" name="role" value="viewer"><label for="role-viewer">Viewer</label></div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn">Save user</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-desc">
+    <div class="dialog-head">
+      <h2 id="delete-title">Delete user?</h2>
+    </div>
+    <div class="dialog-body">
+      <p id="delete-desc">This will permanently remove <strong data-dialog-target>this user</strong>. This action cannot be undone.</p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-close-dialog autofocus>Cancel</button>
+      <button type="button" class="btn btn-danger" data-close-dialog>Delete</button>
+    </div>
+  </dialog>
