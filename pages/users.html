@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Users | Northwind Admin</title>
   <meta name="description" content="Enterprise dashboard demonstrating semantic HTML5 and WCAG 2.1 accessible components.">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -13,6 +15,7 @@
   <header class="site-header">
     <a class="brand" href="../index.html">Northwind Admin</a>
     <button type="button" class="btn btn-secondary menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    <button type="button" class="btn btn-secondary btn-small theme-toggle" id="theme-toggle" aria-pressed="false">Dark mode</button>
     <form class="search" role="search" action="#" method="get">
       <label for="site-search" class="visually-hidden">Search the dashboard</label>
       <input type="search" id="site-search" name="q" placeholder="Search users, reports" autocomplete="off">
@@ -41,7 +44,7 @@
         <h2 id="users-title">Team directory</h2>
         <button type="button" class="btn" data-open-dialog="user-dialog">Add user</button>
       </div>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Team members table">
       <table data-sortable data-live="sort-status">
         <caption>Team members (6 of 24 shown)</caption>
         <thead>

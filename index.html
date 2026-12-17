@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Dashboard | Northwind Admin</title>
   <meta name="description" content="Enterprise dashboard demonstrating semantic HTML5 and WCAG 2.1 accessible components.">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -13,6 +15,7 @@
   <header class="site-header">
     <a class="brand" href="index.html">Northwind Admin</a>
     <button type="button" class="btn btn-secondary menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    <button type="button" class="btn btn-secondary btn-small theme-toggle" id="theme-toggle" aria-pressed="false">Dark mode</button>
     <form class="search" role="search" action="#" method="get">
       <label for="site-search" class="visually-hidden">Search the dashboard</label>
       <input type="search" id="site-search" name="q" placeholder="Search users, reports" autocomplete="off">
@@ -36,7 +39,8 @@
     <h1>Dashboard overview</h1>
     <p class="lede">Snapshot of activity for the last 7 days.</p>
 
-    <section aria-labelledby="kpi-title" class="panel">
+    <div class="dashboard-grid">
+    <section aria-labelledby="kpi-title" class="panel col-full">
       <h2 id="kpi-title">Key metrics</h2>
       <ul class="cards">
         <li><article class="card"><h3>Active users</h3><p class="value">1,284</p><p class="delta">Up 4.2% from last week</p></article></li>
@@ -46,10 +50,9 @@
       </ul>
     </section>
 
-    <div class="layout-2">
-      <section aria-labelledby="activity-title" class="panel">
+      <section aria-labelledby="activity-title" class="panel col-main">
         <h2 id="activity-title">Recent activity</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Recent activity table">
           <table>
             <caption>Latest account events</caption>
             <thead>
@@ -64,7 +67,7 @@
         </div>
       </section>
 
-      <aside class="notice" aria-labelledby="notice-title">
+      <aside class="notice col-side" aria-labelledby="notice-title">
         <h2 id="notice-title">System notices</h2>
         <p>Scheduled maintenance on <time datetime="2026-12-20">20 December 2026</time>.</p>
         <ul>
@@ -73,15 +76,15 @@
         </ul>
         <p><label for="storage">Storage used</label><br><progress id="storage" max="100" value="68">68%</progress> 68%</p>
       </aside>
-    </div>
 
-    <section aria-labelledby="updates-title" class="panel">
+    <section aria-labelledby="updates-title" class="panel col-full">
       <h2 id="updates-title">Product updates</h2>
       <article>
         <h3>New export options</h3>
         <p>Posted <time datetime="2026-12-10">10 December 2026</time>. Reports can now be exported as CSV and PDF.</p>
       </article>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">

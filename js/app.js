@@ -2,6 +2,26 @@
 (function () {
   'use strict';
 
+  // Theme toggle (light / dark). theme.js applies the saved choice before paint.
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  function currentTheme() {
+    return root.getAttribute('data-theme') ||
+      (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+  function syncThemeButton() {
+    if (themeBtn) { themeBtn.setAttribute('aria-pressed', String(currentTheme() === 'dark')); }
+  }
+  if (themeBtn) {
+    syncThemeButton();
+    themeBtn.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
+      syncThemeButton();
+    });
+  }
+
   // Mobile sidebar toggle
   var toggle = document.getElementById('menu-toggle');
   var sidebar = document.getElementById('sidebar');

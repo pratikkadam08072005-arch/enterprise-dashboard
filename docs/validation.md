@@ -5,7 +5,8 @@
 | index.html | W3C Nu HTML Checker (vnu.jar) | 0 errors, 0 warnings |
 | pages/users.html | W3C Nu HTML Checker | 0 errors, 0 warnings |
 | pages/settings.html | W3C Nu HTML Checker | 0 errors, 0 warnings |
-| css/styles.css | W3C Nu (CSS check) | 0 errors |
+| css/style.css | W3C Nu (CSS check) | 0 errors |
+| Horizontal overflow (3 pages x 5 widths x 2 themes) | tests/overflow-check.py | 30/30 pass |
 
 ## Manual checks to repeat before submission
 - [ ] Re-run https://validator.w3.org/ on the deployed/raw pages and attach screenshots
