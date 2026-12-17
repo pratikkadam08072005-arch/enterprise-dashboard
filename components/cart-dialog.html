@@ -1,0 +1,16 @@
+<!-- Reusable component: copy into a page. Not a standalone document. -->
+  <dialog id="cart-dialog" aria-labelledby="cart-title">
+    <div class="dialog-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button type="button" class="btn btn-secondary btn-small" data-close-dialog aria-label="Close cart">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <p id="cart-empty">Your cart is empty. Add something from the catalogue.</p>
+      <ul id="cart-items" class="cart-list"></ul>
+      <p class="cart-total">Total: <strong id="cart-total">$0.00</strong></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" id="cart-clear" disabled>Clear cart</button>
+      <button type="button" class="btn" data-close-dialog>Continue shopping</button>
+    </div>
+  </dialog>

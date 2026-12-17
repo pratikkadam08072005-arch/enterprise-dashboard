@@ -5,8 +5,12 @@
 | index.html | W3C Nu HTML Checker (vnu.jar) | 0 errors, 0 warnings |
 | pages/users.html | W3C Nu HTML Checker | 0 errors, 0 warnings |
 | pages/settings.html | W3C Nu HTML Checker | 0 errors, 0 warnings |
+| pages/products.html | W3C Nu HTML Checker | 0 errors, 0 warnings |
 | css/style.css | W3C Nu (CSS check) | 0 errors |
-| Horizontal overflow (3 pages x 5 widths x 2 themes) | tests/overflow-check.py | 30/30 pass |
+| Horizontal overflow (4 pages x 5 widths x 2 themes) | tests/e2e.py | pass |
+| Unit tests (filters, cart/store, API client) | npm test | 20/20 pass |
+| Browser tests (mocked API) | tests/e2e.py | 11/11 pass |
+| axe-core WCAG 2.1 A/AA, Products page, light + dark | tests/e2e.py | 0 violations |
 
 ## Manual checks to repeat before submission
 - [ ] Re-run https://validator.w3.org/ on the deployed/raw pages and attach screenshots

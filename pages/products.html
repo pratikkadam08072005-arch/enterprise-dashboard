@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Products | Northwind Admin</title>
+  <meta name="description" content="Enterprise dashboard demonstrating semantic HTML5 and WCAG 2.1 accessible components.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="app">
+  <header class="site-header">
+    <a class="brand" href="../index.html">Northwind Admin</a>
+    <button type="button" class="btn btn-secondary menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    <button type="button" class="btn btn-secondary btn-small theme-toggle" id="theme-toggle" aria-pressed="false">Dark mode</button>
+    <form class="search" role="search" action="#" method="get">
+      <label for="site-search" class="visually-hidden">Search the dashboard</label>
+      <input type="search" id="site-search" name="q" placeholder="Search users, reports" autocomplete="off">
+      <button type="submit" class="btn btn-small">Search</button>
+    </form>
+    <p class="user-info">Signed in as <strong>A. Admin</strong></p>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <nav aria-label="Primary">
+      <h2>Navigation</h2>
+      <ul>
+        <li><a href="../index.html">Overview</a></li>
+        <li><a href="../pages/products.html" aria-current="page">Products</a></li>
+        <li><a href="../pages/users.html">Users</a></li>
+        <li><a href="../pages/settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+    <h1>Products</h1>
+    <p class="lede">Live catalogue loaded from the <a href="https://fakestoreapi.com" rel="noopener">Fake Store API</a>. Search, filter and sort without reloading the page.</p>
+
+    <div id="banner-region"></div>
+    <noscript><p class="notice">JavaScript is required to load the live product catalogue.</p></noscript>
+
+    <section aria-labelledby="catalogue-title" class="panel">
+      <div class="toolbar">
+        <h2 id="catalogue-title">Catalogue</h2>
+        <button type="button" class="btn" data-open-dialog="cart-dialog">Cart <span class="count-badge" id="cart-count">0</span><span class="visually-hidden"> items</span></button>
+      </div>
+
+      <div class="filters">
+        <div class="field">
+          <label for="product-search">Search products</label>
+          <input type="search" id="product-search" name="q" autocomplete="off" placeholder="Try &quot;jacket&quot; or &quot;ssd&quot;" aria-describedby="result-count">
+        </div>
+        <div class="field">
+          <label for="product-sort">Sort by</label>
+          <select id="product-sort" name="sort">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="rating-desc">Top rated</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Product categories" id="category-tabs">
+        <button type="button" role="tab" id="tab-all" data-category="all" aria-selected="true" aria-controls="product-panel">All</button>
+      </div>
+
+      <p id="result-count" class="hint" role="status">Loading products&hellip;</p>
+      <div id="product-panel" role="tabpanel" aria-labelledby="tab-all" tabindex="0">
+        <ul id="product-grid" class="product-grid" aria-busy="true"></ul>
+      </div>
+      <p id="cart-status" class="visually-hidden" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Northwind Inc. Built to WCAG 2.1 AA.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#">Accessibility statement</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </nav>
+  </footer>
+  </div>
+  <dialog id="cart-dialog" aria-labelledby="cart-title">
+    <div class="dialog-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button type="button" class="btn btn-secondary btn-small" data-close-dialog aria-label="Close cart">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <p id="cart-empty">Your cart is empty. Add something from the catalogue.</p>
+      <ul id="cart-items" class="cart-list"></ul>
+      <p class="cart-total">Total: <strong id="cart-total">$0.00</strong></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" id="cart-clear" disabled>Clear cart</button>
+      <button type="button" class="btn" data-close-dialog>Continue shopping</button>
+    </div>
+  </dialog>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

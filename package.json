@@ -1,0 +1,12 @@
+{
+  "name": "enterprise-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Accessible, responsive enterprise dashboard with a live REST API client (Fake Store API).",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "license": "MIT"
+}

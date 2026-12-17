@@ -1,0 +1,40 @@
+<!-- Reusable component: copy into a page. Not a standalone document. -->
+    <h1>Products</h1>
+    <p class="lede">Live catalogue loaded from the <a href="https://fakestoreapi.com" rel="noopener">Fake Store API</a>. Search, filter and sort without reloading the page.</p>
+
+    <div id="banner-region"></div>
+    <noscript><p class="notice">JavaScript is required to load the live product catalogue.</p></noscript>
+
+    <section aria-labelledby="catalogue-title" class="panel">
+      <div class="toolbar">
+        <h2 id="catalogue-title">Catalogue</h2>
+        <button type="button" class="btn" data-open-dialog="cart-dialog">Cart <span class="count-badge" id="cart-count">0</span><span class="visually-hidden"> items</span></button>
+      </div>
+
+      <div class="filters">
+        <div class="field">
+          <label for="product-search">Search products</label>
+          <input type="search" id="product-search" name="q" autocomplete="off" placeholder="Try &quot;jacket&quot; or &quot;ssd&quot;" aria-describedby="result-count">
+        </div>
+        <div class="field">
+          <label for="product-sort">Sort by</label>
+          <select id="product-sort" name="sort">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="rating-desc">Top rated</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Product categories" id="category-tabs">
+        <button type="button" role="tab" id="tab-all" data-category="all" aria-selected="true" aria-controls="product-panel">All</button>
+      </div>
+
+      <p id="result-count" class="hint" role="status">Loading products&hellip;</p>
+      <div id="product-panel" role="tabpanel" aria-labelledby="tab-all" tabindex="0">
+        <ul id="product-grid" class="product-grid" aria-busy="true"></ul>
+      </div>
+      <p id="cart-status" class="visually-hidden" role="status"></p>
+    </section>

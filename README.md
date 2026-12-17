@@ -5,16 +5,23 @@ Structural foundation for an enterprise dashboard built with strict HTML5 semant
 ## Structure
 
 ```
-index.html              Dashboard overview (cards, table, aside, progress)
-pages/users.html        Data table (sortable), modal dialogs
-pages/settings.html     Full accessible form (fieldsets, validation)
-components/             Reusable HTML fragments (header, sidebar, footer, data-table, modal-dialog, form-controls)
-css/style.css           Design tokens + mobile-first responsive styles (Grid, Flexbox, glass, light/dark)
-js/theme.js             Applies the saved theme before first paint
-js/app.js               Progressive enhancement: theme toggle, menu, dialogs, validation, table sorting
-tests/overflow-check.py Playwright test: no horizontal scroll at 320/360/768/1024/1440px, both themes
-docs/screenshots/       responsive-demo.png (all breakpoints, light and dark) plus individual captures
-docs/validation.md      Validation and accessibility checklist
+index.html               Dashboard overview
+pages/products.html      Live product catalogue (REST API client demo)
+pages/users.html         Sortable data table, modal dialogs
+pages/settings.html      Accessible form with validation
+components/              Reusable HTML fragments (header, sidebar, footer, table, modals, forms, catalogue, cart)
+css/style.css            Design tokens + mobile-first responsive styles (Grid, Flexbox, glass, light/dark)
+js/app.js                Entry module (type="module"): wires everything together
+js/api.js                REST client: fetch, timeout, retry/backoff, typed errors, payload validation
+js/storage.js            Safe localStorage wrapper, API response cache, cart/preference persistence
+js/state.js              Observable store + immutable cart helpers
+js/filters.js            Pure search / category / sort / format helpers
+js/render.js             DOM builders (skeletons, tabs, cards, banners, cart), no innerHTML
+js/products.js           Products page controller
+js/layout.js             Theme toggle, menu, dialogs, form validation, sortable tables
+js/theme.js              Applies the saved theme before first paint
+tests/                   Unit tests (node:test) and browser tests (Playwright, mocked API)
+docs/                    validation.md and screenshots/
 ```
 
 ## Semantic landmarks
@@ -41,7 +48,14 @@ Or paste each page into https://validator.w3.org/#validate_by_input. Result: 0 e
 
 ## Run locally
 
-Open `index.html` in a browser, or `python3 -m http.server 8000`.
+The JavaScript uses ES modules, which browsers block on `file://`, so serve the folder:
+
+```
+python3 -m http.server 8000      # or: npm start
+# then open http://localhost:8000
+```
+
+Works on GitHub Pages as-is.
 
 ## CSS architecture (style.css)
 
@@ -55,4 +69,35 @@ Open `index.html` in a browser, or `python3 -m http.server 8000`.
 
 ![Responsive demo at 320, 768, 1024 and 1440px in light and dark themes](docs/screenshots/responsive-demo.png)
 
-Run the check yourself: `pip install playwright && playwright install chromium && python3 tests/overflow-check.py`
+Run the check yourself: `pip install playwright && playwright install chromium && python3 tests/e2e.py`
+
+## REST API client (Products page)
+
+Data comes from the public [Fake Store API](https://fakestoreapi.com) (`/products`, `/products/categories`).
+
+| Requirement | Where |
+|---|---|
+| `async/await` fetch | `js/api.js`: `request()`, `getProducts()`, `getCategories()` |
+| Real-time search, category tabs, sorting (no reload) | `js/filters.js` (pure logic) + `js/products.js` (events) + `js/render.js` (DOM) |
+| Client-side state + `localStorage` | `js/state.js` store; `js/storage.js` persists the **cart**, **sort/category preferences** and a 10-minute **API cache** |
+| Error handling + loading states | Typed `ApiError` (timeout, network, HTTP, parse) mapped to friendly banners with **Try again**; skeleton cards while loading; saved data is shown if the network fails |
+
+Design decisions worth knowing:
+- Requests time out after 8 s and retry transient failures (network, timeout, 5xx, 429) twice with exponential backoff; 4xx errors are not retried.
+- A newer request cancels the previous one (`AbortController`), so slow responses cannot overwrite fresh ones.
+- API text is inserted with `textContent`, never `innerHTML`, and cached/stored data is re-validated on read.
+- Tabs follow the ARIA tabs pattern (arrow keys, Home/End); loading, results and cart changes are announced through `role="status"` regions; errors use `role="alert"`.
+
+## Tests
+
+```
+npm test                                   # 20 unit tests (filters, cart/store, API client), no dependencies
+pip install playwright pillow && playwright install chromium
+npm install axe-core                       # optional accessibility scan
+python3 tests/e2e.py                       # 11 browser checks against a mocked API
+python3 tests/screenshots.py               # regenerates docs/screenshots/
+```
+
+The browser tests intercept `fakestoreapi.com`, so they are deterministic and work offline. They cover skeleton loading, search, tabs and keyboard navigation, sorting, cart totals and persistence across reload, network and HTTP errors with retry, cache and offline fallback, HTML-injection safety, horizontal overflow (4 pages x 5 widths x 2 themes), and an axe-core WCAG 2.1 A/AA scan.
+
+![API client states: loading skeletons, live search and sort, error banner, mobile cart](docs/screenshots/api-demo.png)
